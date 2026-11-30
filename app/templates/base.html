@@ -40,9 +40,6 @@
       <a class="sidebar-link {% if request.url.path.startswith('/employees') %}active{% endif %}" href="/employees">
         <span class="sidebar-icon">♙</span><span>Employees</span>
       </a>
-      <a class="sidebar-link {% if request.url.path.startswith('/reports') %}active{% endif %}" href="/reports">
-        <span class="sidebar-icon">▥</span><span>Reports</span>
-      </a>
       {% if user.role == 'admin' %}
       <div class="sidebar-caption">ADMINISTRATION</div>
       <a class="sidebar-link {% if request.url.path.startswith('/users') %}active{% endif %}" href="/users">
