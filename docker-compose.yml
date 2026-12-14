@@ -1,7 +1,14 @@
 services:
   db:
-    image: postgres:16
+    image: postgres:16-alpine
     restart: unless-stopped
+    command: >
+      postgres
+      -c shared_buffers=32MB
+      -c work_mem=2MB
+      -c maintenance_work_mem=16MB
+      -c effective_cache_size=64MB
+      -c max_connections=20
     environment:
       POSTGRES_DB: autoservice
       POSTGRES_USER: postgres
@@ -11,9 +18,18 @@ services:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d autoservice"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
-      retries: 20
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 110M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
 
   web:
     build: .
@@ -26,10 +42,18 @@ services:
       SECRET_KEY: docker-demo-secret-key-change-before-production
       PORT: "8000"
       SEED_DEMO_USERS: "true"
+      WEB_CONCURRENCY: "1"
     ports:
       - "80:8000"
-      - "8000:8000"
-
+    deploy:
+      resources:
+        limits:
+          memory: 180M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
 
 volumes:
   postgres_data:
