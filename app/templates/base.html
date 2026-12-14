@@ -58,9 +58,6 @@
   </aside>
   <div class="admin-main">
     <header class="admin-topbar">
-      <button class="sidebar-toggle" type="button" aria-controls="sidebar-navigation" aria-expanded="false" aria-label="Open navigation menu">
-        <span class="sidebar-toggle-icon" aria-hidden="true"></span>
-      </button>
       <div>
         <span class="topbar-eyebrow">AUTO SERVICE MANAGEMENT</span>
         <strong>{% block page_heading %}
@@ -95,6 +92,9 @@
           </div>
         </details>
       </div>
+      <button class="sidebar-toggle" type="button" aria-controls="sidebar-navigation" aria-expanded="false" aria-label="Open navigation menu">
+        <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+      </button>
     </header>
   {% endif %}
   <main class="{% if user %}container admin-content{% else %}container{% endif %}">
