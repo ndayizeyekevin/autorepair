@@ -9,12 +9,14 @@
 <body class="{% if user %}admin-layout{% endif %}">
   {% if user %}
   <aside class="sidebar">
-    <a class="brand" href="/">
-      <span class="brand-mark">AS</span>
-      <span class="brand-copy"><strong>Auto Service</strong><small>Management system</small></span>
-    </a>
+    <div class="sidebar-heading">
+      <a class="brand" href="/">
+        <span class="brand-mark">AS</span>
+        <span class="brand-copy"><strong>Auto Service</strong><small>Management system</small></span>
+      </a>
+    </div>
     <div class="sidebar-caption">WORKSPACE</div>
-    <nav class="sidebar-nav" aria-label="Main navigation">
+    <nav class="sidebar-nav" id="sidebar-navigation" aria-label="Main navigation">
       <a class="sidebar-link {% if request.url.path == '/' %}active{% endif %}" href="/">
         <span class="sidebar-icon">⌂</span><span>Dashboard</span>
       </a>
@@ -56,6 +58,9 @@
   </aside>
   <div class="admin-main">
     <header class="admin-topbar">
+      <button class="sidebar-toggle" type="button" aria-controls="sidebar-navigation" aria-expanded="false" aria-label="Open navigation menu">
+        <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+      </button>
       <div>
         <span class="topbar-eyebrow">AUTO SERVICE MANAGEMENT</span>
         <strong>{% block page_heading %}
@@ -97,5 +102,36 @@
     {% block content %}{% endblock %}
   </main>
   {% if user %}</div>{% endif %}
+  {% if user %}
+  <script>
+    const sidebar = document.querySelector(".sidebar");
+    const sidebarToggle = document.querySelector(".sidebar-toggle");
+    const sidebarNavigation = document.getElementById("sidebar-navigation");
+
+    if (sidebar && sidebarToggle && sidebarNavigation) {
+      const closeSidebar = () => {
+        sidebar.classList.remove("is-open");
+        sidebarNavigation.classList.remove("is-open");
+        sidebarToggle.setAttribute("aria-expanded", "false");
+        sidebarToggle.setAttribute("aria-label", "Open navigation menu");
+      };
+
+      sidebarToggle.addEventListener("click", () => {
+        const isOpen = sidebar.classList.toggle("is-open");
+        sidebarNavigation.classList.toggle("is-open", isOpen);
+        sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+        sidebarToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+
+      sidebarNavigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeSidebar);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 760) closeSidebar();
+      });
+    }
+  </script>
+  {% endif %}
 </body>
 </html>
